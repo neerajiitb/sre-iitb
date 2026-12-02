@@ -1,0 +1,12 @@
+route:
+  receiver: ai-sre-agent
+  group_by: [alertname, service]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: ai-sre-agent
+    webhook_configs:
+      - url: http://host.docker.internal:8000/alert
+        send_resolved: false

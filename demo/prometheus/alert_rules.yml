@@ -1,0 +1,24 @@
+# The four alert types the agent understands. `for: 1m` keeps the live demo short.
+groups:
+  - name: shop
+    rules:
+      - alert: HTTP5xxHigh
+        expr: sum by (service) (rate(http_requests_total{status=~"5.."}[1m])) / sum by (service) (rate(http_requests_total[1m])) > 0.05
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "{{ $labels.service }} 5xx ratio is {{ $value | humanizePercentage }}"}
+      - alert: HTTP4xxHigh
+        expr: sum by (service) (rate(http_requests_total{status=~"4.."}[1m])) / sum by (service) (rate(http_requests_total[1m])) > 0.10
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "{{ $labels.service }} 4xx ratio is {{ $value | humanizePercentage }}"}
+      - alert: LatencyP90High
+        expr: histogram_quantile(0.90, sum by (service, le) (rate(http_request_duration_seconds_bucket[1m]))) > 0.5
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "{{ $labels.service }} P90 latency is {{ $value | humanizeDuration }}"}
+      - alert: CPUHigh
+        expr: rate(process_cpu_seconds_total{job="shop"}[1m]) > 0.5
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "{{ $labels.service }} CPU is {{ $value | printf \"%.2f\" }} cores"}

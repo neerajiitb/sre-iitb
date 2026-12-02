@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+properties.env
+.DS_Store
+*.egg-info/
+.mypy_cache/
+reports/INC-*.md
+!reports/sample/
+!reports/.gitkeep

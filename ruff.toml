@@ -1,0 +1,5 @@
+line-length = 240
+target-version = "py312"
+[lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B023"]  # closures in loops are called immediately in this codebase
