@@ -4,6 +4,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 properties.env
+demo/.env
+.state/
 .DS_Store
 *.egg-info/
 .mypy_cache/

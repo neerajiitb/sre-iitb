@@ -34,14 +34,14 @@ services:
     command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=2d, --web.enable-lifecycle]
     volumes: [./prometheus:/etc/prometheus:ro]
     ports: ["9090:9090"]
-    extra_hosts: ["host.docker.internal:host-gateway"]
+    extra_hosts: ["host.docker.internal:${AGENT_HOST_IP:-host-gateway}"]
     mem_limit: 512m
   alertmanager:
     image: prom/alertmanager:v0.34.2
     command: [--config.file=/etc/alertmanager/alertmanager.yml]
     volumes: [./alertmanager:/etc/alertmanager:ro]
     ports: ["9093:9093"]
-    extra_hosts: ["host.docker.internal:host-gateway"]
+    extra_hosts: ["host.docker.internal:${AGENT_HOST_IP:-host-gateway}"]
     mem_limit: 128m
   loki:
     image: grafana/loki:3.7.9
@@ -50,6 +50,7 @@ services:
     mem_limit: 512m
   jaeger:
     image: jaegertracing/jaeger:2.22.0   # v2: OTLP 4317/4318, UI+API 16686, in-memory storage
+    restart: unless-stopped
     ports: ["16686:16686", "4317:4317", "4318:4318"]
     mem_limit: 512m
   grafana:
