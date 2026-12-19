@@ -1,12 +1,23 @@
-# On-Call Copilot: a read-only AI SRE agent
+# On-Call Copilot
 
-An alert comes in and, about a second later, there is a root-cause report on disk. The report covers which service broke first, which commit
-probably caused it, what to do now, and how to prevent it next time. Every claim cites evidence.
+On-Call Copilot investigates service alerts by correlating metrics, logs, traces and GitHub changes. It ranks likely causes and writes a report with supporting evidence and suggested recovery steps. The agent reads from connected services and leaves remediation to the on-call engineer.
 
-The agent is **plug-and-play and strictly read-only**: an organisation fills in `properties.env` with
-read-only service-account credentials and nothing else.
+[Sample reports](reports/sample/) · [Evaluation results](eval/results.md) · [Contributing](CONTRIBUTING.md)
 
-## 5-minute quick start (MacBook + Docker Desktop)
+## Try an offline investigation
+
+From the repository root with Python 3.12 and Make installed, run these commands.
+
+```bash
+make setup
+make eval
+```
+
+Setup downloads dependencies. The evaluation uses synthetic fixtures and requires no Docker services or API keys. Open `eval/results.md` to compare predictions with the expected service and commit.
+
+## Run the live demo with Docker Desktop
+
+> **Use an isolated fork.** The fault injection script commits and pushes a deliberate regression. Check your Git remote and working tree before running it. Leave the agent running and use a second terminal for fault injection and reset.
 
 ```bash
 make setup                      # venv + deps, creates properties.env from the template
