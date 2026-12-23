@@ -10,4 +10,5 @@
 {"id": "payment-cpu-v1", "fixture": "payment-cpu-v1.json", "alert": "CPUHigh", "service": "payment", "expected_root_service": "payment", "expected_commit_tag": "security: strengthen card tokenisation hashing", "culprit_sha": "bad0000"}
 {"id": "payment-cpu-v2", "fixture": "payment-cpu-v2.json", "alert": "CPUHigh", "service": "payment", "expected_root_service": "payment", "expected_commit_tag": "security: raise PBKDF2 rounds per OWASP", "culprit_sha": "bad0000"}
 {"id": "payment-cpu-v3", "fixture": "payment-cpu-v3.json", "alert": "CPUHigh", "service": "payment", "expected_root_service": "payment", "expected_commit_tag": "chore: harden card token hashing", "culprit_sha": "bad0000"}
+{"id": "payment-cpu-v3-docs-earlier", "fixture": "payment-cpu-v3-docs-earlier.json", "alert": "CPUHigh", "service": "payment", "expected_root_service": "payment", "expected_commit_tag": "chore: harden card token hashing", "culprit_sha": "bad0000"}
 {"id": "noisy-v1", "fixture": "noisy-v1.json", "alert": "HTTP5xxHigh", "service": "checkout", "expected_root_service": "none", "expected_commit_tag": "none", "culprit_sha": ""}

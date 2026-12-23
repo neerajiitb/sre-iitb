@@ -128,6 +128,18 @@ def fixture(fault: str | None, variant: int, seed: int) -> tuple[dict, dict]:
     return fx, scenario
 
 
+def earlier_docs_change(seed: int) -> tuple[dict, dict]:
+    """Reuse the hard CPU case with its documentation commit one minute earlier."""
+    fx, scenario = fixture("payment-cpu", 2, seed)
+    decoy = next(c for c in fx["commits"] if c["message"] == "docs: explain settings in config header")
+    decoy["time"] -= 60
+    run = next(r for r in fx["runs"] if r["sha"] == decoy["sha"])
+    run["time"] -= 60
+    scenario["id"] = "payment-cpu-v3-docs-earlier"
+    scenario["fixture"] = scenario["id"] + ".json"
+    return fx, scenario
+
+
 def main() -> None:
     out = Path(__file__).parent
     scenarios, seed = [], 1
@@ -136,6 +148,10 @@ def main() -> None:
             fx, sc = fixture(fault, variant, seed)
             (out / "fixtures" / sc["fixture"]).write_text(json.dumps(fx))
             scenarios.append(sc)
+            if fault == "payment-cpu" and variant == 2:
+                shifted, shifted_case = earlier_docs_change(seed)
+                (out / "fixtures" / shifted_case["fixture"]).write_text(json.dumps(shifted))
+                scenarios.append(shifted_case)
             seed += 1
     fx, sc = fixture(None, 0, seed)
     (out / "fixtures" / sc["fixture"]).write_text(json.dumps(fx))
